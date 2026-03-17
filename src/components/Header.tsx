@@ -18,7 +18,7 @@ export default function Header() {
   return (
     <header className="border-b border-gray-100 sticky top-0 bg-white/90 backdrop-blur z-50">
       <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="font-serif text-xl tracking-tight">
+        <Link href="/" className="font-serif text-3xl tracking-tight">
           Neura<em className="text-emerald-600 not-italic">Nest</em>
         </Link>
 
