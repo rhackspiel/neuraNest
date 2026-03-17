@@ -180,7 +180,7 @@ export default function Home() {
                 },
               ].map((t) => (
                 <div key={t.name} className="bg-white border border-gray-200 rounded-2xl p-7">
-                  <p className="text-gray-700 leading-relaxed mb-5">„{t.quote}"</p>
+                  <p className="text-gray-700 leading-relaxed mb-5">&bdquo;{t.quote}&ldquo;</p>
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-xs font-medium text-emerald-700">
                       {t.name[0]}
