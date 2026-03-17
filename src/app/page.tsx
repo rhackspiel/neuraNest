@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import AnimatedDemo from '@/components/AnimatedDemo'
 
 export const metadata: Metadata = {
   title: 'NeuraNest – Lokale KI für KMUs',
@@ -15,43 +16,54 @@ export default function Home() {
         <div className="absolute inset-0 hero-dots opacity-30" />
         <div className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-emerald-100 rounded-full blur-3xl opacity-40" />
 
-        <div className="relative max-w-5xl mx-auto px-6 py-28 w-full">
-          <span className="inline-block text-xs font-medium tracking-widest uppercase text-emerald-700 bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-full mb-10">
-            100% lokal · 100% privat
-          </span>
+        <div className="relative max-w-5xl mx-auto px-6 py-24 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
-          <h1 className="font-serif text-6xl md:text-7xl leading-[1.1] tracking-tight mb-8 max-w-2xl">
-            KI, die{' '}
-            <em className="text-emerald-600 not-italic">bei Ihnen</em>{' '}
-            läuft –<br />nicht in der Cloud
-          </h1>
+            {/* Left: Text */}
+            <div>
+              <span className="inline-block text-xs font-medium tracking-widest uppercase text-emerald-700 bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-full mb-10">
+                100% lokal · 100% privat
+              </span>
 
-          <p className="text-gray-500 text-xl leading-relaxed mb-10 max-w-lg">
-            Wir installieren und betreuen lokale KI-Systeme für KMUs.
-            Ihre Daten bleiben auf Ihrem Server.
-          </p>
+              <h1 className="font-serif text-5xl md:text-6xl leading-[1.1] tracking-tight mb-7">
+                KI, die{' '}
+                <em className="text-emerald-600 not-italic">bei Ihnen</em>{' '}
+                läuft –<br />nicht in der Cloud
+              </h1>
 
-          <div className="flex gap-4 items-center flex-wrap">
-            <Link href="/kontakt" className="bg-emerald-600 text-white px-7 py-3.5 rounded-lg text-sm font-medium hover:bg-emerald-700 transition-colors shadow-sm shadow-emerald-200">
-              Kostenloses Erstgespräch →
-            </Link>
-            <Link href="#services" className="text-sm text-gray-500 hover:text-gray-700 transition-colors">
-              Wie es funktioniert ↓
-            </Link>
-          </div>
+              <p className="text-gray-500 text-lg leading-relaxed mb-10">
+                Wir installieren und betreuen lokale KI-Systeme für KMUs.
+                Ihre Daten bleiben auf Ihrem Server.
+              </p>
 
-          {/* Floating stats */}
-          <div className="flex flex-wrap gap-8 mt-20 pt-8 border-t border-gray-200">
-            {[
-              { value: '100%', label: 'Datensouveränität' },
-              { value: '48h', label: 'Ø Installationszeit' },
-              { value: '0€', label: 'API-Kosten' },
-            ].map((s) => (
-              <div key={s.label}>
-                <p className="font-serif text-3xl text-emerald-600">{s.value}</p>
-                <p className="text-xs text-gray-400 mt-0.5">{s.label}</p>
+              <div className="flex gap-4 items-center flex-wrap">
+                <Link href="/kontakt" className="bg-emerald-600 text-white px-7 py-3.5 rounded-lg text-sm font-medium hover:bg-emerald-700 transition-colors shadow-sm shadow-emerald-200">
+                  Kostenloses Erstgespräch →
+                </Link>
+                <Link href="#services" className="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+                  Wie es funktioniert ↓
+                </Link>
               </div>
-            ))}
+
+              <div className="flex flex-wrap gap-8 mt-14 pt-8 border-t border-gray-200">
+                {[
+                  { value: '100%', label: 'Datensouveränität' },
+                  { value: '48h', label: 'Ø Installationszeit' },
+                  { value: '0€', label: 'API-Kosten' },
+                ].map((s) => (
+                  <div key={s.label}>
+                    <p className="font-serif text-3xl text-emerald-600">{s.value}</p>
+                    <p className="text-xs text-gray-400 mt-0.5">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: Live Demo */}
+            <div className="hidden lg:block">
+              <AnimatedDemo />
+            </div>
+
           </div>
         </div>
       </section>
@@ -238,19 +250,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── CTA ── dunkel */}
-      <section className="bg-emerald-950 py-28">
-        <div className="max-w-5xl mx-auto px-6 text-center">
-          <p className="text-xs font-medium tracking-widest uppercase text-emerald-400 mb-6">Jetzt starten</p>
-          <h2 className="font-serif text-4xl md:text-5xl tracking-tight text-white mb-6 max-w-xl mx-auto leading-tight">
-            Bereit für KI auf Ihrem Server?
-          </h2>
-          <p className="text-emerald-300 mb-10 max-w-md mx-auto">
-            Kostenloses Erstgespräch – wir finden heraus, was für Ihr Unternehmen möglich ist.
-          </p>
-          <Link href="/kontakt" className="inline-block bg-white text-emerald-900 px-8 py-4 rounded-xl text-sm font-medium hover:bg-emerald-50 transition-colors">
-            Erstgespräch anfragen →
-          </Link>
+      {/* ── CTA ── Card floating in light section */}
+      <section className="px-6 pt-8 pb-16">
+        <div className="max-w-5xl mx-auto">
+          <div className="relative bg-emerald-950 rounded-3xl px-8 md:px-16 py-20 text-center overflow-hidden">
+            {/* Subtle radial glow */}
+            <div className="absolute inset-0 opacity-50" style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 100%, #065f46, transparent)' }} />
+            <div className="relative">
+              <p className="text-xs font-medium tracking-widest uppercase text-emerald-400 mb-6">Jetzt starten</p>
+              <h2 className="font-serif text-4xl md:text-5xl tracking-tight text-white mb-6 max-w-xl mx-auto leading-tight">
+                Bereit für KI auf Ihrem Server?
+              </h2>
+              <p className="text-emerald-300 mb-10 max-w-md mx-auto">
+                Kostenloses Erstgespräch – wir finden heraus, was für Ihr Unternehmen möglich ist.
+              </p>
+              <Link href="/kontakt" className="inline-block bg-white text-emerald-900 px-8 py-4 rounded-xl text-sm font-medium hover:bg-emerald-50 transition-colors">
+                Erstgespräch anfragen →
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
